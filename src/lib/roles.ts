@@ -20,6 +20,6 @@ export function landingFor(role: Role): string {
     case 'manager':
       return '/directory'
     default:
-      return '/me'
+      return '/portal'
   }
 }

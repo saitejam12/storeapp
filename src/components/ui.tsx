@@ -120,3 +120,38 @@ export function Badge({ tone, label }: { tone: string; label?: string }) {
 export function inr(lakhs: number) {
   return `₹${lakhs.toFixed(1)}L`
 }
+
+const avatarColors = [
+  'bg-blue-500',
+  'bg-emerald-500',
+  'bg-violet-500',
+  'bg-amber-500',
+  'bg-rose-500',
+  'bg-teal-500',
+  'bg-indigo-500',
+]
+
+export function Avatar({
+  name,
+  size = 40,
+}: {
+  name: string
+  size?: number
+}) {
+  const initials = name
+    .split(' ')
+    .map((p) => p[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase()
+  let hash = 0
+  for (let i = 0; i < name.length; i++) hash = (hash + name.charCodeAt(i)) % avatarColors.length
+  return (
+    <span
+      className={`flex shrink-0 items-center justify-center rounded-full font-semibold text-white ${avatarColors[hash]}`}
+      style={{ width: size, height: size, fontSize: size * 0.4 }}
+    >
+      {initials}
+    </span>
+  )
+}

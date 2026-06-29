@@ -95,6 +95,8 @@ export const leaveRequests = pgTable('leave_requests', {
   type: varchar('type', { length: 24 }).notNull(),
   days: numeric('days', { precision: 4, scale: 1 }).notNull().default('1'),
   startDate: date('start_date').notNull(),
+  endDate: date('end_date'),
+  reason: varchar('reason', { length: 300 }),
   // pending | approved | escalated | rejected
   status: varchar('status', { length: 16 }).notNull().default('approved'),
   createdAt: timestamp('created_at').defaultNow(),
@@ -173,6 +175,133 @@ export const scheduledReports = pgTable('scheduled_reports', {
   cadence: varchar('cadence', { length: 32 }).notNull(),
   // ok | info | warn
   tone: varchar('tone', { length: 16 }).notNull().default('ok'),
+})
+
+// ---- Attendance & time tracking ----
+export const timeEntries = pgTable('time_entries', {
+  id: serial('id').primaryKey(),
+  employeeId: integer('employee_id')
+    .notNull()
+    .references(() => employees.id),
+  employeeName: varchar('employee_name', { length: 120 }).notNull(),
+  department: varchar('department', { length: 64 }).notNull(),
+  day: date('day').notNull(),
+  clockIn: timestamp('clock_in'),
+  clockOut: timestamp('clock_out'),
+  hoursWorked: numeric('hours_worked', { precision: 4, scale: 2 })
+    .notNull()
+    .default('0'),
+  // active | completed
+  status: varchar('status', { length: 16 }).notNull().default('active'),
+})
+
+// ---- Expenses & reimbursements ----
+export const expenses = pgTable('expenses', {
+  id: serial('id').primaryKey(),
+  employeeId: integer('employee_id')
+    .notNull()
+    .references(() => employees.id),
+  employeeName: varchar('employee_name', { length: 120 }).notNull(),
+  department: varchar('department', { length: 64 }).notNull(),
+  // travel | food | software | equipment | training | other
+  category: varchar('category', { length: 24 }).notNull().default('other'),
+  amount: numeric('amount', { precision: 10, scale: 2 }).notNull(),
+  spentOn: date('spent_on').notNull(),
+  description: varchar('description', { length: 300 }).notNull().default(''),
+  // pending | approved | rejected | reimbursed
+  status: varchar('status', { length: 16 }).notNull().default('pending'),
+  createdAt: timestamp('created_at').defaultNow(),
+})
+
+// ---- Payroll ----
+export const payrollRuns = pgTable('payroll_runs', {
+  id: serial('id').primaryKey(),
+  period: varchar('period', { length: 7 }).notNull().unique(), // YYYY-MM
+  // draft | processed | paid
+  status: varchar('status', { length: 16 }).notNull().default('processed'),
+  employeeCount: integer('employee_count').notNull().default(0),
+  grossTotal: numeric('gross_total', { precision: 14, scale: 2 }).notNull().default('0'),
+  deductionTotal: numeric('deduction_total', { precision: 14, scale: 2 }).notNull().default('0'),
+  reimbursementTotal: numeric('reimbursement_total', { precision: 14, scale: 2 }).notNull().default('0'),
+  netTotal: numeric('net_total', { precision: 14, scale: 2 }).notNull().default('0'),
+  processedAt: timestamp('processed_at').defaultNow(),
+})
+
+export const payslips = pgTable('payslips', {
+  id: serial('id').primaryKey(),
+  runId: integer('run_id').references(() => payrollRuns.id),
+  employeeId: integer('employee_id')
+    .notNull()
+    .references(() => employees.id),
+  employeeName: varchar('employee_name', { length: 120 }).notNull(),
+  department: varchar('department', { length: 64 }).notNull(),
+  period: varchar('period', { length: 7 }).notNull(),
+  gross: numeric('gross', { precision: 12, scale: 2 }).notNull().default('0'),
+  deductions: numeric('deductions', { precision: 12, scale: 2 }).notNull().default('0'),
+  lopDays: numeric('lop_days', { precision: 4, scale: 1 }).notNull().default('0'),
+  reimbursements: numeric('reimbursements', { precision: 12, scale: 2 }).notNull().default('0'),
+  net: numeric('net', { precision: 12, scale: 2 }).notNull().default('0'),
+  // pending | paid
+  status: varchar('status', { length: 16 }).notNull().default('paid'),
+})
+
+// ---- Onboarding ----
+export const onboardings = pgTable('onboardings', {
+  id: serial('id').primaryKey(),
+  employeeId: integer('employee_id').references(() => employees.id),
+  candidateName: varchar('candidate_name', { length: 120 }).notNull(),
+  email: varchar('email', { length: 160 }),
+  role: varchar('role', { length: 120 }).notNull(),
+  department: varchar('department', { length: 64 }).notNull(),
+  startDate: date('start_date').notNull(),
+  // pending | in_progress | completed
+  status: varchar('status', { length: 16 }).notNull().default('in_progress'),
+  progress: integer('progress').notNull().default(0),
+  createdAt: timestamp('created_at').defaultNow(),
+})
+
+export const onboardingTasks = pgTable('onboarding_tasks', {
+  id: serial('id').primaryKey(),
+  onboardingId: integer('onboarding_id')
+    .notNull()
+    .references(() => onboardings.id),
+  task: varchar('task', { length: 160 }).notNull(),
+  // docs | it | orientation | compliance
+  category: varchar('category', { length: 24 }).notNull().default('docs'),
+  done: boolean('done').notNull().default(false),
+  sortOrder: integer('sort_order').notNull().default(0),
+})
+
+// ---- Engagement module ----
+export const recognitions = pgTable('recognitions', {
+  id: serial('id').primaryKey(),
+  fromName: varchar('from_name', { length: 120 }).notNull(),
+  toEmployeeId: integer('to_employee_id').references(() => employees.id),
+  toName: varchar('to_name', { length: 120 }).notNull(),
+  department: varchar('department', { length: 64 }).notNull(),
+  // teamwork | innovation | ownership | customer | leadership
+  value: varchar('value', { length: 24 }).notNull().default('teamwork'),
+  message: varchar('message', { length: 400 }).notNull(),
+  createdAt: timestamp('created_at').defaultNow(),
+})
+
+export const announcements = pgTable('announcements', {
+  id: serial('id').primaryKey(),
+  title: varchar('title', { length: 160 }).notNull(),
+  body: varchar('body', { length: 600 }).notNull(),
+  category: varchar('category', { length: 24 }).notNull().default('general'),
+  author: varchar('author', { length: 120 }).notNull(),
+  createdAt: timestamp('created_at').defaultNow(),
+})
+
+export const surveyResponses = pgTable('survey_responses', {
+  id: serial('id').primaryKey(),
+  employeeId: integer('employee_id').references(() => employees.id),
+  department: varchar('department', { length: 64 }).notNull(),
+  // 0-10 eNPS score
+  score: integer('score').notNull(),
+  comment: varchar('comment', { length: 400 }),
+  createdAt: timestamp('created_at').defaultNow(),
 })
 
 export const prebuiltReports = pgTable('prebuilt_reports', {

@@ -21,7 +21,10 @@
     "db:pull": "drizzle-kit pull",
     "db:studio": "drizzle-kit studio",
     "db:seed": "tsx src/db/seed.ts",
-    "db:seed-users": "tsx src/db/seed-users.ts"
+    "db:seed-users": "tsx src/db/seed-users.ts",
+    "db:seed-engagement": "tsx src/db/seed-engagement.ts",
+    "db:org": "tsx src/db/assign-managers.ts",
+    "db:seed-ops": "tsx src/db/seed-ops.ts"
   },
   "dependencies": {
     "@faker-js/faker": "^10.3.0",

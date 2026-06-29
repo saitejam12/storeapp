@@ -12,12 +12,17 @@ import {
   Settings,
   HelpCircle,
   Printer,
-  ChevronDown,
   Contact,
   Heart,
   Network,
   UserCircle,
   LogOut,
+  CalendarClock,
+  CalendarDays,
+  Receipt,
+  Wallet,
+  ClipboardList,
+  LayoutGrid,
 } from 'lucide-react'
 import { logout } from '#/server/auth'
 import type { SessionUser } from '#/server/auth'
@@ -40,13 +45,21 @@ const people: Array<NavItem> = [
   { to: '/directory', label: 'Employee directory', icon: <Contact size={16} />, roles: ALL },
   { to: '/engagement', label: 'Engagement', icon: <Heart size={16} />, roles: ALL },
   { to: '/hiring', label: 'Hiring', icon: <Briefcase size={16} />, roles: ['manager', 'hr', 'admin'] },
+  { to: '/onboarding', label: 'Onboarding', icon: <ClipboardList size={16} />, roles: ['manager', 'hr', 'admin'] },
   { to: '/org', label: 'Org structure', icon: <Network size={16} />, roles: ALL },
+]
+const workplace: Array<NavItem> = [
+  { to: '/time', label: 'Time tracking', icon: <CalendarClock size={16} />, roles: ALL },
+  { to: '/leave', label: 'Leave management', icon: <CalendarDays size={16} />, roles: ALL },
+  { to: '/expenses', label: 'Expenses', icon: <Receipt size={16} />, roles: ALL },
+  { to: '/payroll', label: 'Payroll', icon: <Wallet size={16} />, roles: ['hr', 'admin'] },
 ]
 const management: Array<NavItem> = [
   { to: '/export', label: 'Export center', icon: <Download size={16} />, roles: ['hr', 'admin'] },
   { to: '/alerts', label: 'Alerts & notifications', icon: <Bell size={16} />, roles: ['hr', 'admin', 'manager'] },
 ]
 const selfNav: Array<NavItem> = [
+  { to: '/portal', label: 'My workspace', icon: <LayoutGrid size={16} />, roles: ALL },
   { to: '/me', label: 'My profile', icon: <UserCircle size={16} />, roles: ALL },
 ]
 const footerNav: Array<NavItem> = [
@@ -64,28 +77,21 @@ const titles: Record<string, string> = {
   '/directory': 'Employee directory',
   '/engagement': 'Engagement',
   '/hiring': 'Hiring',
+  '/onboarding': 'Employee onboarding',
   '/org': 'Org structure',
+  '/time': 'Attendance & time tracking',
+  '/leave': 'Leave management',
+  '/expenses': 'Expense & reimbursement',
+  '/payroll': 'Payroll management',
   '/export': 'Export center',
   '/alerts': 'Alerts & notifications',
+  '/portal': 'My workspace',
   '/me': 'My profile',
   '/settings': 'Settings',
   '/help': 'Help',
 }
 
 const showTabsOn = new Set(['/', '/workforce', '/talent', '/attendance', '/attrition', '/reports'])
-
-function Filter({ options }: { options: Array<string> }) {
-  return (
-    <div className="relative">
-      <select className="appearance-none rounded-lg border border-slate-200 bg-white py-2 pl-3 pr-8 text-sm text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-100">
-        {options.map((o) => (
-          <option key={o}>{o}</option>
-        ))}
-      </select>
-      <ChevronDown size={14} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
-    </div>
-  )
-}
 
 function NavLink({ item, active }: { item: NavItem; active: boolean }) {
   return (
@@ -157,6 +163,7 @@ export function Shell({ user, children }: { user: SessionUser; children: ReactNo
         <nav className="flex-1 space-y-1 overflow-y-auto px-3">
           <Section label="Analytics" items={analytics} role={role} pathname={pathname} />
           <Section label="People" items={people} role={role} pathname={pathname} />
+          <Section label="Workplace" items={workplace} role={role} pathname={pathname} />
           <Section label="Management" items={management} role={role} pathname={pathname} />
           <Section label="Personal" items={selfNav} role={role} pathname={pathname} />
         </nav>
@@ -192,10 +199,6 @@ export function Shell({ user, children }: { user: SessionUser; children: ReactNo
               </p>
             </div>
             <div className="flex items-center gap-2 print:hidden">
-              <Filter options={['Engineering', 'Sales', 'Operations', 'All depts']} />
-              <Filter options={['Last month', 'This quarter', 'YTD', 'Last 12 months']} />
-              <Filter options={['Full-time', 'Part-time', 'Contract', 'All types']} />
-              <Filter options={['Hyderabad', 'Bangalore', 'Remote', 'All locations']} />
               <button
                 onClick={() => window.print()}
                 className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700"

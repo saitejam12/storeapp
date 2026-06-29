@@ -13,15 +13,26 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppWorkforceRouteImport } from './routes/_app/workforce'
+import { Route as AppTimeRouteImport } from './routes/_app/time'
 import { Route as AppTalentRouteImport } from './routes/_app/talent'
 import { Route as AppSettingsRouteImport } from './routes/_app/settings'
 import { Route as AppReportsRouteImport } from './routes/_app/reports'
+import { Route as AppPortalRouteImport } from './routes/_app/portal'
+import { Route as AppPayrollRouteImport } from './routes/_app/payroll'
+import { Route as AppOrgRouteImport } from './routes/_app/org'
+import { Route as AppOnboardingRouteImport } from './routes/_app/onboarding'
 import { Route as AppMeRouteImport } from './routes/_app/me'
+import { Route as AppLeaveRouteImport } from './routes/_app/leave'
+import { Route as AppHiringRouteImport } from './routes/_app/hiring'
 import { Route as AppHelpRouteImport } from './routes/_app/help'
 import { Route as AppExportRouteImport } from './routes/_app/export'
+import { Route as AppExpensesRouteImport } from './routes/_app/expenses'
+import { Route as AppEngagementRouteImport } from './routes/_app/engagement'
 import { Route as AppAttritionRouteImport } from './routes/_app/attrition'
 import { Route as AppAttendanceRouteImport } from './routes/_app/attendance'
 import { Route as AppAlertsRouteImport } from './routes/_app/alerts'
+import { Route as AppDirectoryIndexRouteImport } from './routes/_app/directory/index'
+import { Route as AppDirectoryIdRouteImport } from './routes/_app/directory/$id'
 
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
@@ -42,6 +53,11 @@ const AppWorkforceRoute = AppWorkforceRouteImport.update({
   path: '/workforce',
   getParentRoute: () => AppRoute,
 } as any)
+const AppTimeRoute = AppTimeRouteImport.update({
+  id: '/time',
+  path: '/time',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppTalentRoute = AppTalentRouteImport.update({
   id: '/talent',
   path: '/talent',
@@ -57,9 +73,39 @@ const AppReportsRoute = AppReportsRouteImport.update({
   path: '/reports',
   getParentRoute: () => AppRoute,
 } as any)
+const AppPortalRoute = AppPortalRouteImport.update({
+  id: '/portal',
+  path: '/portal',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPayrollRoute = AppPayrollRouteImport.update({
+  id: '/payroll',
+  path: '/payroll',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppOrgRoute = AppOrgRouteImport.update({
+  id: '/org',
+  path: '/org',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppOnboardingRoute = AppOnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppMeRoute = AppMeRouteImport.update({
   id: '/me',
   path: '/me',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppLeaveRoute = AppLeaveRouteImport.update({
+  id: '/leave',
+  path: '/leave',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppHiringRoute = AppHiringRouteImport.update({
+  id: '/hiring',
+  path: '/hiring',
   getParentRoute: () => AppRoute,
 } as any)
 const AppHelpRoute = AppHelpRouteImport.update({
@@ -70,6 +116,16 @@ const AppHelpRoute = AppHelpRouteImport.update({
 const AppExportRoute = AppExportRouteImport.update({
   id: '/export',
   path: '/export',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppExpensesRoute = AppExpensesRouteImport.update({
+  id: '/expenses',
+  path: '/expenses',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppEngagementRoute = AppEngagementRouteImport.update({
+  id: '/engagement',
+  path: '/engagement',
   getParentRoute: () => AppRoute,
 } as any)
 const AppAttritionRoute = AppAttritionRouteImport.update({
@@ -87,6 +143,16 @@ const AppAlertsRoute = AppAlertsRouteImport.update({
   path: '/alerts',
   getParentRoute: () => AppRoute,
 } as any)
+const AppDirectoryIndexRoute = AppDirectoryIndexRouteImport.update({
+  id: '/directory/',
+  path: '/directory/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDirectoryIdRoute = AppDirectoryIdRouteImport.update({
+  id: '/directory/$id',
+  path: '/directory/$id',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
@@ -94,27 +160,49 @@ export interface FileRoutesByFullPath {
   '/alerts': typeof AppAlertsRoute
   '/attendance': typeof AppAttendanceRoute
   '/attrition': typeof AppAttritionRoute
+  '/engagement': typeof AppEngagementRoute
+  '/expenses': typeof AppExpensesRoute
   '/export': typeof AppExportRoute
   '/help': typeof AppHelpRoute
+  '/hiring': typeof AppHiringRoute
+  '/leave': typeof AppLeaveRoute
   '/me': typeof AppMeRoute
+  '/onboarding': typeof AppOnboardingRoute
+  '/org': typeof AppOrgRoute
+  '/payroll': typeof AppPayrollRoute
+  '/portal': typeof AppPortalRoute
   '/reports': typeof AppReportsRoute
   '/settings': typeof AppSettingsRoute
   '/talent': typeof AppTalentRoute
+  '/time': typeof AppTimeRoute
   '/workforce': typeof AppWorkforceRoute
+  '/directory/$id': typeof AppDirectoryIdRoute
+  '/directory/': typeof AppDirectoryIndexRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/alerts': typeof AppAlertsRoute
   '/attendance': typeof AppAttendanceRoute
   '/attrition': typeof AppAttritionRoute
+  '/engagement': typeof AppEngagementRoute
+  '/expenses': typeof AppExpensesRoute
   '/export': typeof AppExportRoute
   '/help': typeof AppHelpRoute
+  '/hiring': typeof AppHiringRoute
+  '/leave': typeof AppLeaveRoute
   '/me': typeof AppMeRoute
+  '/onboarding': typeof AppOnboardingRoute
+  '/org': typeof AppOrgRoute
+  '/payroll': typeof AppPayrollRoute
+  '/portal': typeof AppPortalRoute
   '/reports': typeof AppReportsRoute
   '/settings': typeof AppSettingsRoute
   '/talent': typeof AppTalentRoute
+  '/time': typeof AppTimeRoute
   '/workforce': typeof AppWorkforceRoute
   '/': typeof AppIndexRoute
+  '/directory/$id': typeof AppDirectoryIdRoute
+  '/directory': typeof AppDirectoryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -123,14 +211,25 @@ export interface FileRoutesById {
   '/_app/alerts': typeof AppAlertsRoute
   '/_app/attendance': typeof AppAttendanceRoute
   '/_app/attrition': typeof AppAttritionRoute
+  '/_app/engagement': typeof AppEngagementRoute
+  '/_app/expenses': typeof AppExpensesRoute
   '/_app/export': typeof AppExportRoute
   '/_app/help': typeof AppHelpRoute
+  '/_app/hiring': typeof AppHiringRoute
+  '/_app/leave': typeof AppLeaveRoute
   '/_app/me': typeof AppMeRoute
+  '/_app/onboarding': typeof AppOnboardingRoute
+  '/_app/org': typeof AppOrgRoute
+  '/_app/payroll': typeof AppPayrollRoute
+  '/_app/portal': typeof AppPortalRoute
   '/_app/reports': typeof AppReportsRoute
   '/_app/settings': typeof AppSettingsRoute
   '/_app/talent': typeof AppTalentRoute
+  '/_app/time': typeof AppTimeRoute
   '/_app/workforce': typeof AppWorkforceRoute
   '/_app/': typeof AppIndexRoute
+  '/_app/directory/$id': typeof AppDirectoryIdRoute
+  '/_app/directory/': typeof AppDirectoryIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -140,27 +239,49 @@ export interface FileRouteTypes {
     | '/alerts'
     | '/attendance'
     | '/attrition'
+    | '/engagement'
+    | '/expenses'
     | '/export'
     | '/help'
+    | '/hiring'
+    | '/leave'
     | '/me'
+    | '/onboarding'
+    | '/org'
+    | '/payroll'
+    | '/portal'
     | '/reports'
     | '/settings'
     | '/talent'
+    | '/time'
     | '/workforce'
+    | '/directory/$id'
+    | '/directory/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
     | '/alerts'
     | '/attendance'
     | '/attrition'
+    | '/engagement'
+    | '/expenses'
     | '/export'
     | '/help'
+    | '/hiring'
+    | '/leave'
     | '/me'
+    | '/onboarding'
+    | '/org'
+    | '/payroll'
+    | '/portal'
     | '/reports'
     | '/settings'
     | '/talent'
+    | '/time'
     | '/workforce'
     | '/'
+    | '/directory/$id'
+    | '/directory'
   id:
     | '__root__'
     | '/_app'
@@ -168,14 +289,25 @@ export interface FileRouteTypes {
     | '/_app/alerts'
     | '/_app/attendance'
     | '/_app/attrition'
+    | '/_app/engagement'
+    | '/_app/expenses'
     | '/_app/export'
     | '/_app/help'
+    | '/_app/hiring'
+    | '/_app/leave'
     | '/_app/me'
+    | '/_app/onboarding'
+    | '/_app/org'
+    | '/_app/payroll'
+    | '/_app/portal'
     | '/_app/reports'
     | '/_app/settings'
     | '/_app/talent'
+    | '/_app/time'
     | '/_app/workforce'
     | '/_app/'
+    | '/_app/directory/$id'
+    | '/_app/directory/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -213,6 +345,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppWorkforceRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/time': {
+      id: '/_app/time'
+      path: '/time'
+      fullPath: '/time'
+      preLoaderRoute: typeof AppTimeRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/talent': {
       id: '/_app/talent'
       path: '/talent'
@@ -234,11 +373,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppReportsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/portal': {
+      id: '/_app/portal'
+      path: '/portal'
+      fullPath: '/portal'
+      preLoaderRoute: typeof AppPortalRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/payroll': {
+      id: '/_app/payroll'
+      path: '/payroll'
+      fullPath: '/payroll'
+      preLoaderRoute: typeof AppPayrollRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/org': {
+      id: '/_app/org'
+      path: '/org'
+      fullPath: '/org'
+      preLoaderRoute: typeof AppOrgRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/onboarding': {
+      id: '/_app/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof AppOnboardingRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/me': {
       id: '/_app/me'
       path: '/me'
       fullPath: '/me'
       preLoaderRoute: typeof AppMeRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/leave': {
+      id: '/_app/leave'
+      path: '/leave'
+      fullPath: '/leave'
+      preLoaderRoute: typeof AppLeaveRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/hiring': {
+      id: '/_app/hiring'
+      path: '/hiring'
+      fullPath: '/hiring'
+      preLoaderRoute: typeof AppHiringRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/help': {
@@ -253,6 +434,20 @@ declare module '@tanstack/react-router' {
       path: '/export'
       fullPath: '/export'
       preLoaderRoute: typeof AppExportRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/expenses': {
+      id: '/_app/expenses'
+      path: '/expenses'
+      fullPath: '/expenses'
+      preLoaderRoute: typeof AppExpensesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/engagement': {
+      id: '/_app/engagement'
+      path: '/engagement'
+      fullPath: '/engagement'
+      preLoaderRoute: typeof AppEngagementRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/attrition': {
@@ -276,6 +471,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAlertsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/directory/': {
+      id: '/_app/directory/'
+      path: '/directory'
+      fullPath: '/directory/'
+      preLoaderRoute: typeof AppDirectoryIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/directory/$id': {
+      id: '/_app/directory/$id'
+      path: '/directory/$id'
+      fullPath: '/directory/$id'
+      preLoaderRoute: typeof AppDirectoryIdRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
@@ -283,28 +492,50 @@ interface AppRouteChildren {
   AppAlertsRoute: typeof AppAlertsRoute
   AppAttendanceRoute: typeof AppAttendanceRoute
   AppAttritionRoute: typeof AppAttritionRoute
+  AppEngagementRoute: typeof AppEngagementRoute
+  AppExpensesRoute: typeof AppExpensesRoute
   AppExportRoute: typeof AppExportRoute
   AppHelpRoute: typeof AppHelpRoute
+  AppHiringRoute: typeof AppHiringRoute
+  AppLeaveRoute: typeof AppLeaveRoute
   AppMeRoute: typeof AppMeRoute
+  AppOnboardingRoute: typeof AppOnboardingRoute
+  AppOrgRoute: typeof AppOrgRoute
+  AppPayrollRoute: typeof AppPayrollRoute
+  AppPortalRoute: typeof AppPortalRoute
   AppReportsRoute: typeof AppReportsRoute
   AppSettingsRoute: typeof AppSettingsRoute
   AppTalentRoute: typeof AppTalentRoute
+  AppTimeRoute: typeof AppTimeRoute
   AppWorkforceRoute: typeof AppWorkforceRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppDirectoryIdRoute: typeof AppDirectoryIdRoute
+  AppDirectoryIndexRoute: typeof AppDirectoryIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppAlertsRoute: AppAlertsRoute,
   AppAttendanceRoute: AppAttendanceRoute,
   AppAttritionRoute: AppAttritionRoute,
+  AppEngagementRoute: AppEngagementRoute,
+  AppExpensesRoute: AppExpensesRoute,
   AppExportRoute: AppExportRoute,
   AppHelpRoute: AppHelpRoute,
+  AppHiringRoute: AppHiringRoute,
+  AppLeaveRoute: AppLeaveRoute,
   AppMeRoute: AppMeRoute,
+  AppOnboardingRoute: AppOnboardingRoute,
+  AppOrgRoute: AppOrgRoute,
+  AppPayrollRoute: AppPayrollRoute,
+  AppPortalRoute: AppPortalRoute,
   AppReportsRoute: AppReportsRoute,
   AppSettingsRoute: AppSettingsRoute,
   AppTalentRoute: AppTalentRoute,
+  AppTimeRoute: AppTimeRoute,
   AppWorkforceRoute: AppWorkforceRoute,
   AppIndexRoute: AppIndexRoute,
+  AppDirectoryIdRoute: AppDirectoryIdRoute,
+  AppDirectoryIndexRoute: AppDirectoryIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
