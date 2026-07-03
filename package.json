@@ -11,6 +11,8 @@
     "generate-routes": "tsr generate",
     "build": "vite build",
     "preview": "vite preview",
+    "deploy": "npm run build && wrangler deploy",
+    "cf-typegen": "wrangler types",
     "test": "vitest run",
     "lint": "eslint",
     "format": "prettier --write . && eslint --fix",
@@ -27,6 +29,7 @@
     "db:seed-ops": "tsx src/db/seed-ops.ts"
   },
   "dependencies": {
+    "@cloudflare/vite-plugin": "^1.42.4",
     "@faker-js/faker": "^10.3.0",
     "@neondatabase/serverless": "^1.0.2",
     "@tailwindcss/vite": "^4.1.18",

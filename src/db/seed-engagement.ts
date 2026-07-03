@@ -5,8 +5,10 @@ config({ path: ['.env.local', '.env'] })
 import { faker } from '@faker-js/faker'
 import { neon } from '@neondatabase/serverless'
 
+import { getDatabaseConnectionString } from '../lib/env'
+
 faker.seed(424242)
-const sql = neon(process.env.DATABASE_URL!)
+const sql = neon(getDatabaseConnectionString())
 
 const emps = (await sql`select id, name, department from employees where status <> 'exited'`) as Array<any>
 const pick = <T>(a: Array<T>) => a[Math.floor(Math.random() * a.length)]

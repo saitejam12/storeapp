@@ -12,13 +12,15 @@ config({ path: ['.env.local', '.env'] })
 import { scryptSync, randomBytes } from 'node:crypto'
 import { neon } from '@neondatabase/serverless'
 
+import { getDatabaseConnectionString } from '../lib/env'
+
 function hashPassword(password: string): string {
   const salt = randomBytes(16).toString('hex')
   const hash = scryptSync(password, salt, 64).toString('hex')
   return `${salt}:${hash}`
 }
 
-const sql = neon(process.env.DATABASE_URL!)
+const sql = neon(getDatabaseConnectionString())
 
 // pick representative employees for each role
 const hrEmp = (await sql`select id, name from employees where department='HR' order by id limit 1`)[0]

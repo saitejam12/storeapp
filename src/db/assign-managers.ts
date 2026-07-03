@@ -3,7 +3,9 @@ import { config } from 'dotenv'
 config({ path: ['.env.local', '.env'] })
 
 import { neon } from '@neondatabase/serverless'
-const sql = neon(process.env.DATABASE_URL!)
+import { getDatabaseConnectionString } from '../lib/env'
+
+const sql = neon(getDatabaseConnectionString())
 
 const emps = (await sql`
   select id, name, department, designation, performance_rating
